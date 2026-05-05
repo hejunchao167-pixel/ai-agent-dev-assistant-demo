@@ -1,0 +1,50 @@
+{
+  "task_id": "todo_priority_demo",
+  "status": "done",
+  "agent": "AI Agent Dev Assistant",
+  "input": "为 Todo API 增加 priority 字段，并补充测试与验收说明。",
+  "plan": [
+    {
+      "step": 1,
+      "name": "需求理解",
+      "action": "确认 priority 字段枚举值为 low/medium/high，并默认 medium。",
+      "status": "done"
+    },
+    {
+      "step": 2,
+      "name": "数据结构设计",
+      "action": "在 Todo 模型中加入 priority 字段，并更新 API schema。",
+      "status": "done"
+    },
+    {
+      "step": 3,
+      "name": "接口行为",
+      "action": "新增和更新 Todo 时校验 priority；查询接口返回该字段。",
+      "status": "done"
+    },
+    {
+      "step": 4,
+      "name": "测试计划",
+      "action": "覆盖默认值、合法枚举、非法枚举、列表返回和更新行为。",
+      "status": "done"
+    },
+    {
+      "step": 5,
+      "name": "验收报告",
+      "action": "生成 Markdown 报告，说明改动、风险和后续建议。",
+      "status": "done"
+    }
+  ],
+  "validation": {
+    "expected_tests": [
+      "create todo without priority -> priority = medium",
+      "create todo with high -> accepted",
+      "create todo with invalid priority -> rejected",
+      "list todos -> includes priority",
+      "update priority -> persisted"
+    ],
+    "result": "passed"
+  },
+  "token_usage_scenario": "长上下文代码理解、多轮计划生成、测试日志分析、报告总结。"
+}
+
